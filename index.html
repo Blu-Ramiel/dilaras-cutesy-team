@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Stylized NatDex OU Team - Dilara</title>
+<style>
+  body {
+    background-color: #1e1e1e;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    padding: 20px;
+  }
+  .pokemon {
+    border-radius: 12px;
+    margin: 20px 0;
+    padding: 15px;
+    color: #000;
+  }
+  h2 {
+    margin-top: 0;
+  }
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  #player-container {
+    background: #fff0f5;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(255, 182, 193, 0.6);
+    max-width: 320px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #4a3b4e;
+  }
+  button#play-btn {
+    background-color: #ff77aa;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button#play-btn:hover {
+    background-color: #ff5599;
+  }
+</style>
+</head>
+<body>
+
+<div class="pokemon" style="background-color: #f8a5c2">
+  <h2>🍰 Melody (Alcremie-Ruby-Swirl)</h2>
+  <ul>
+    <li>Item: Leftovers</li>
+    <li>Ability: Aroma Veil</li>
+    <li>Tera Type: Fairy</li>
+    <li>EVs: 252 HP / 4 SpA / 252 SpD</li>
+    <li>Nature: Calm</li>
+    <li>IVs: 0 Atk</li>
+    <li>Moves: Calm Mind, Acid Armor, Mystical Fire, Recover</li>
+  </ul>
+</div>
+
+<div class="pokemon" style="background-color: #a29bfe">
+  <h2>🛡️ Şövalye (Aegislash) (M)</h2>
+  <ul>
+    <li>Item: Leftovers</li>
+    <li>Ability: Stance Change</li>
+    <li>Tera Type: Steel</li>
+    <li>EVs: 252 HP / 252 Atk / 4 SpD</li>
+    <li>Nature: Adamant</li>
+    <li>Moves: King's Shield, Shadow Sneak, Close Combat, Iron Head</li>
+  </ul>
+</div>
+
+<div class="pokemon" style="background-color: #fd79a8">
+  <h2>👅 Henna (Lickilicky) (F)</h2>
+  <ul>
+    <li>Item: Assault Vest</li>
+    <li>Ability: Oblivious</li>
+    <li>Tera Type: Normal</li>
+    <li>EVs: 248 HP / 252 Atk / 8 SpD</li>
+    <li>Nature: Adamant</li>
+    <li>Moves: Knock Off, Earthquake, Power Whip, Body Slam</li>
+  </ul>
+</div>
+
+<div class="pokemon" style="background-color: #ffeaa7">
+  <h2>👻 Banshee (Mimikyu)</h2>
+  <ul>
+    <li>Item: Spell Tag</li>
+    <li>Ability: Disguise</li>
+    <li>Tera Type: Ghost</li>
+    <li>EVs: 252 Atk / 4 SpD / 252 Spe</li>
+    <li>Nature: Jolly</li>
+    <li>Moves: Swords Dance, Shadow Sneak, Play Rough, Shadow Claw</li>
+  </ul>
+</div>
+
+<div class="pokemon" style="background-color: #81ecec">
+  <h2>❄️ Ayaz (Froslass)</h2>
+  <ul>
+    <li>Item: Focus Sash</li>
+    <li>Ability: Cursed Body</li>
+    <li>Tera Type: Ice</li>
+    <li>EVs: 252 HP / 80 Def / 40 SpA / 136 Spe</li>
+    <li>Nature: Hasty</li>
+    <li>IVs: 0 Atk</li>
+    <li>Moves: Spikes, Ice Beam, Destiny Bond, Pain Split</li>
+  </ul>
+</div>
+
+<div class="pokemon" style="background-color: #ffeaa7">
+  <h2>⚡ Şimşek (Tapu Koko)</h2>
+  <ul>
+    <li>Item: Heavy-Duty Boots</li>
+    <li>Ability: Electric Surge</li>
+    <li>Tera Type: Electric</li>
+    <li>EVs: 252 SpA / 4 SpD / 252 Spe</li>
+    <li>Nature: Timid</li>
+    <li>Moves: Thunderbolt, Volt Switch, Dazzling Gleam, Calm Mind / Grass Knot</li>
+  </ul>
+</div>
+
+<div id="player-container">
+  <h3>🎵 Background Music</h3>
+  <button id="play-btn" aria-label="Play Music">▶️</button>
+  <audio id="bg-music" style="display:none"></audio>
+</div>
+
+<script>
+  const tracks = [
+    {
+      url: "music/merry-go-round-of-life.mp3",
+      title: "Merry-Go-Round of Life"
+    },
+    {
+      url: "music/sanrio-menu-theme.mp3",
+      title: "Sanrio Picnic - Menu Theme"
+    },
+    {
+      url: "music/sanrio-title-theme.mp3",
+      title: "Sanrio Picnic - Title Theme"
+    }
+  ];
+
+  const audio = document.getElementById("bg-music");
+  const playBtn = document.getElementById("play-btn");
+  let i = 0;
+  let isPlaying = false;
+
+  function playTrack(index) {
+    audio.src = tracks[index].url;
+    audio.play();
+    document.querySelector("#player-container h3").textContent = `🎵 Now Playing: ${tracks[index].title}`;
+    playBtn.textContent = "⏸️";
+    isPlaying = true;
+  }
+
+  function pauseTrack() {
+    audio.pause();
+    playBtn.textContent = "▶️";
+    isPlaying = false;
+  }
+
+  playBtn.addEventListener("click", () => {
+    if (!isPlaying) {
+      if (!audio.src) {
+        playTrack(i);
+      } else {
+        audio.play();
+        playBtn.textContent = "⏸️";
+        isPlaying = true;
+      }
+    } else {
+      pauseTrack();
+    }
+  });
+
+  audio.addEventListener("ended", () => {
+    i = (i + 1) % tracks.length;
+    playTrack(i);
+  });
+
+</script>
+
+</body>
+</html>
